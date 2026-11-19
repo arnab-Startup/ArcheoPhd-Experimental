@@ -348,12 +348,14 @@ void run_dataset_10_scifact_voi() {
     double compression_pct = 100.0 * (1.0 - static_cast<double>(active_working + engine.super_nodes().size()) / engine.nodes().size());
 
     // UNIFIED SCORECARD (DATASET 10)
+    double pct_gain = ((voi_plan.total_expected_tension_reduction - random_plan.total_expected_tension_reduction) / random_plan.total_expected_tension_reduction) * 100.0;
+    double ratio = voi_plan.total_expected_tension_reduction / random_plan.total_expected_tension_reduction;
     std::cout << "\n[Unified Scorecard: Dataset 10 - SciFact General Science Generalization & VoI]" << std::endl;
     std::cout << "  1. Throughput:                " << static_cast<int>(throughput) << " recs/sec (" << std::fixed << std::setprecision(2) << load_ms << " ms total)" << std::endl;
     std::cout << "  2. Phantom Inflation (Eq 2A): " << std::fixed << std::setprecision(6) << phantom_inflation << "% (Strict 0.0%)" << std::endl;
     std::cout << "  3. VoI Tension Reduction:    " << std::fixed << std::setprecision(3) << voi_plan.total_expected_tension_reduction
-              << " (vs Random: " << random_plan.total_expected_tension_reduction << " - "
-              << std::setprecision(1) << (voi_plan.total_expected_tension_reduction / random_plan.total_expected_tension_reduction * 100.0) << "% efficiency gain)" << std::endl;
+              << " (vs Random: " << random_plan.total_expected_tension_reduction << " | +"
+              << std::setprecision(1) << pct_gain << "% gain [" << std::setprecision(3) << ratio << "x baseline])" << std::endl;
     std::cout << "  4. VoI Cost Efficiency:       " << std::setprecision(3) << voi_plan.tension_reduction_efficiency << " Delta T/cost (Random: " << random_plan.tension_reduction_efficiency << ")" << std::endl;
     std::cout << "  5. Active Memory Compression: " << std::setprecision(2) << compression_pct << "% (Target > 85.0%)" << std::endl;
     std::cout << "  6. Primitives #3, #4, #5:     ALL VERIFIED (Offset Kernel, Identity Clash, Observability Abstention)" << std::endl;

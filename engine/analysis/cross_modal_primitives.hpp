@@ -48,6 +48,15 @@ public:
         res.expected_offset_min = expected_offset_min;
         res.expected_offset_max = expected_offset_max;
 
+        // Fuzz Guard: Reject NaN and Inf date values immediately
+        if (std::isnan(date_a) || std::isnan(date_b) || std::isinf(date_a) || std::isinf(date_b)) {
+            res.is_contradiction = true;
+            res.conflict_mass = 1.0;
+            res.tension = 1.0;
+            res.diagnosis = "MALFORMED INPUT: NaN or Inf date detected";
+            return res;
+        }
+
         // In BP/BCE, older means larger value: delta = date_wood - date_grain
         double raw_diff = date_is_bce_or_bp ? (date_a - date_b) : (date_b - date_a);
         res.raw_gap_years = std::abs(raw_diff);

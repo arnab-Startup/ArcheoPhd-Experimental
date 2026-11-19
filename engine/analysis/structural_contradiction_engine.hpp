@@ -35,44 +35,59 @@ private:
     std::unordered_map<std::string, std::string> edge_evidence_;
     std::unordered_set<std::string> vertices_;
 
-    void dfs_find_cycles(
-        const std::string& u,
-        std::unordered_map<std::string, int>& color, // 0=unvisited, 1=visiting, 2=visited
-        std::vector<std::string>& current_path,
+    // Heap-safe Iterative DFS for cycle detection (Safely handles 10,000+ node cycles without stack overflow)
+    void iterative_find_cycles(
+        const std::string& start_node,
+        std::unordered_map<std::string, int>& color,
         std::vector<DirectedCycleContradiction>& detected_cycles
     ) const {
-        color[u] = 1; // Mark as visiting (on current recursion stack)
-        current_path.push_back(u);
+        struct DfsFrame {
+            std::string u;
+            size_t edge_idx = 0;
+        };
+        std::vector<DfsFrame> stack;
+        std::vector<std::string> path;
 
-        auto it = adj_.find(u);
-        if (it != adj_.end()) {
-            for (const auto& v : it->second) {
+        color[start_node] = 1; // Mark as visiting on recursion stack
+        stack.push_back({start_node, 0});
+        path.push_back(start_node);
+
+        while (!stack.empty()) {
+            auto& top = stack.back();
+            auto it = adj_.find(top.u);
+            if (it != adj_.end() && top.edge_idx < it->second.size()) {
+                const std::string& v = it->second[top.edge_idx++];
                 if (color[v] == 1) {
-                    // Back-edge detected! Directed cycle found: v -> ... -> u -> v
+                    // Back-edge detected! Directed cycle found: v -> ... -> top.u -> v
                     DirectedCycleContradiction cycle;
-                    auto start_it = std::find(current_path.begin(), current_path.end(), v);
-                    for (auto p = start_it; p != current_path.end(); ++p) {
+                    auto start_it = std::find(path.begin(), path.end(), v);
+                    for (auto p = start_it; p != path.end(); ++p) {
                         cycle.path.push_back(*p);
                     }
-                    cycle.path.push_back(v); // Close cycle
+                    cycle.path.push_back(v);
                     cycle.length = cycle.path.size() - 1;
-                    cycle.conflict_mass = 1.0; // Physically impossible recording paradox
+                    cycle.conflict_mass = 1.0;
                     cycle.tension = 1.0;
 
-                    // Deterministic cycle ID
                     std::string id = "CYCLE";
-                    for (const auto& node : cycle.path) id += "_" + node;
+                    if (cycle.length <= 10) {
+                        for (const auto& node : cycle.path) id += "_" + node;
+                    } else {
+                        id += "_MASSIVE_N" + std::to_string(cycle.length) + "_" + cycle.path.front();
+                    }
                     cycle.cycle_id = id;
-
                     detected_cycles.push_back(cycle);
                 } else if (color[v] == 0) {
-                    dfs_find_cycles(v, color, current_path, detected_cycles);
+                    color[v] = 1;
+                    path.push_back(v);
+                    stack.push_back({v, 0});
                 }
+            } else {
+                color[top.u] = 2; // Visited
+                path.pop_back();
+                stack.pop_back();
             }
         }
-
-        current_path.pop_back();
-        color[u] = 2; // Visited
     }
 
 public:
@@ -90,10 +105,9 @@ public:
         std::unordered_map<std::string, int> color;
         for (const auto& v : vertices_) color[v] = 0;
 
-        std::vector<std::string> current_path;
         for (const auto& v : vertices_) {
             if (color[v] == 0) {
-                dfs_find_cycles(v, color, current_path, detected_cycles);
+                iterative_find_cycles(v, color, detected_cycles);
             }
         }
         return detected_cycles;
@@ -151,6 +165,17 @@ public:
         res.find_id = find_id;
         res.taq_calendar_year = taq_calendar_year;
         res.find_calendar_year = find_calendar_year;
+
+        // Fuzz Guard: Reject NaN and Inf temporal inputs immediately
+        if (std::isnan(taq_calendar_year) || std::isnan(find_calendar_year) ||
+            std::isinf(taq_calendar_year) || std::isinf(find_calendar_year)) {
+            res.is_breach = true;
+            res.breach_years = 9999.0;
+            res.conflict_mass = 1.0;
+            res.tension = 1.0;
+            res.diagnosis = "MALFORMED INPUT: NaN or Inf temporal coordinate detected";
+            return res;
+        }
 
         if (!is_sealed_context) {
             // Unsealed/disturbed topsoil does not form a hard physical TAQ ceiling

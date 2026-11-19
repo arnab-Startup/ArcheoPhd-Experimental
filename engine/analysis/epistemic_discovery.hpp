@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include <random>
 #include "memory_consolidation.hpp"
 
 namespace archaeophd {
@@ -168,8 +169,15 @@ public:
             }
         }
 
+        // Secondary tie-breaker on equal vulnerability score
         std::sort(detected.begin(), detected.end(), [](const auto& a, const auto& b) {
-            return a.blind_spot_vulnerability_score > b.blind_spot_vulnerability_score;
+            if (std::abs(a.blind_spot_vulnerability_score - b.blind_spot_vulnerability_score) > 1e-4) {
+                return a.blind_spot_vulnerability_score > b.blind_spot_vulnerability_score;
+            }
+            if (std::abs(a.belief - b.belief) > 1e-4) {
+                return a.belief > b.belief;
+            }
+            return a.cluster_id < b.cluster_id;
         });
         return detected;
     }
@@ -204,19 +212,28 @@ public:
         double budget_limit
     ) {
         VoIPolicyResult result;
-        if (candidate_actions.empty() || budget_limit <= 0.0) return result;
+        if (candidate_actions.empty() || std::isnan(budget_limit) || budget_limit <= 0.0) return result;
 
-        // Sort actions by epistemic efficiency: E[Delta T] / cost descending
-        std::sort(candidate_actions.begin(), candidate_actions.end(), [](const auto& a, const auto& b) {
-            double eff_a = (a.cost > 0.0) ? (a.expected_tension_reduction / a.cost) : 0.0;
-            double eff_b = (b.cost > 0.0) ? (b.expected_tension_reduction / b.cost) : 0.0;
-            return eff_a > eff_b;
+        // Fuzz Guard: Sanitize costs and gains (reject NaN, Inf, and non-positive costs)
+        std::vector<GenericInterventionAction> valid_actions;
+        for (const auto& a : candidate_actions) {
+            if (std::isnan(a.cost) || std::isinf(a.cost) || a.cost <= 0.0) continue;
+            if (std::isnan(a.expected_tension_reduction) || a.expected_tension_reduction < 0.0) continue;
+            valid_actions.push_back(a);
+        }
+
+        // Sort actions by epistemic efficiency: E[Delta T] / cost descending with deterministic tie-breaker
+        std::sort(valid_actions.begin(), valid_actions.end(), [](const auto& a, const auto& b) {
+            double eff_a = a.expected_tension_reduction / a.cost;
+            double eff_b = b.expected_tension_reduction / b.cost;
+            if (std::abs(eff_a - eff_b) > 1e-6) return eff_a > eff_b;
+            return a.action_id < b.action_id;
         });
 
         double current_cost = 0.0;
         double current_relief = 0.0;
 
-        for (const auto& act : candidate_actions) {
+        for (const auto& act : valid_actions) {
             if (current_cost + act.cost <= budget_limit + 1e-9) {
                 result.selected_actions.push_back(act);
                 current_cost += act.cost;
