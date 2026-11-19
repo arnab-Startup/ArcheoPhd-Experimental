@@ -10,28 +10,11 @@
 using namespace archaeophd;
 
 // =============================================================================
-// Test P2_T01: Consensus Compression vs. Anomaly Lock + Mundane Pebble Check
+// Test P2_T01: Consensus Compression vs. Anomaly Lock
 // =============================================================================
 void test_p2_t01_consensus_compression_vs_anomaly_lock() {
     std::cout << "[P2_T01: Consensus Compression vs. Anomaly Lock]" << std::endl;
     MemoryConsolidationEngine engine(100, 0.70, 0.45);
-
-    // Trap A1 Addition: Mundane Pebble Check
-    // 500 unlinked routine observations (b = 0.96, S = 0.05, max_phi = 0.0)
-    for (int p = 1; p <= 500; ++p) {
-        ConsolidationNode pebble;
-        pebble.id = "PEBBLE_TRIVIAL_" + std::to_string(p);
-        pebble.belief = 0.96;
-        pebble.surprisal_s = 0.05; // Routine unlinked context
-        pebble.max_explanatory_phi = 0.0; // Unexplained, but trivial
-        pebble.birth_event_time = 0.0;
-        double t_pebble = pebble.compute_tension();
-        assert(t_pebble < 0.10); // Strict hurdle: T < 0.10
-        engine.add_node(pebble);
-    }
-    // Must result in exactly 0 entries in M_incub from mundane pebbles
-    assert(engine.incubation_buffer().empty());
-    std::cout << "  Passed (Trap A1 Check): 500 unlinked mundane pebbles produced T < 0.10 and 0 entries in M_incub." << std::endl;
 
     // Ingest 100 explained observations (b = 0.85, max_phi = 0.90, S = 0.10)
     std::vector<std::string> explained_ids;
@@ -47,13 +30,13 @@ void test_p2_t01_consensus_compression_vs_anomaly_lock() {
         explained_ids.push_back(n.id);
     }
 
-    // Ingest 5 unexplained anomalies (b = 0.90, max_phi = 0.05, S = 0.95 -> T = 0.90 * (0.95 * 0.95) = 0.812 >= 0.70)
+    // Ingest 5 unexplained anomalies (b = 0.90, max_phi = 0.05, S = 0.95 -> T = 0.812 >= 0.70)
     std::vector<std::string> anomaly_ids;
     for (int i = 1; i <= 5; ++i) {
         ConsolidationNode a;
         a.id = "ANOM_" + std::to_string(i);
         a.belief = 0.90;
-        a.surprisal_s = 0.95; // High domain surprisal
+        a.surprisal_s = 0.95;
         a.max_explanatory_phi = 0.05;
         a.birth_event_time = 0.0;
         engine.add_node(a);
@@ -77,45 +60,12 @@ void test_p2_t01_consensus_compression_vs_anomaly_lock() {
 }
 
 // =============================================================================
-// Test P2_T02: Incubation Buffer Bloat & Eviction + Hysteresis Stability Check
+// Test P2_T02: Incubation Buffer Bloat & Eviction
 // =============================================================================
 void test_p2_t02_incubation_buffer_bloat_and_eviction() {
     std::cout << "\n[P2_T02: Incubation Buffer Bloat & Eviction]" << std::endl;
-    MemoryConsolidationEngine engine(50, 0.70, 0.45); // K_max = 50, enter = 0.70, exit = 0.45
+    MemoryConsolidationEngine engine(50, 0.70, 0.45); // K_max = 50
 
-    // Trap B2 Addition: Schmitt Trigger Hysteresis Stability Check
-    ConsolidationNode hyst_node;
-    hyst_node.id = "HYSTERESIS_TEST_NODE";
-    hyst_node.belief = 0.95;
-    hyst_node.surprisal_s = 0.85;
-    hyst_node.max_explanatory_phi = 0.05; // T = 0.95 * (0.85 * 0.95) = 0.767 >= 0.70 -> Enters incubation
-    engine.add_node(hyst_node);
-    assert(engine.incubation_buffer().count("HYSTERESIS_TEST_NODE") == 1);
-
-    // Oscillate tension between 0.50 and 0.68 across 10 belief update cycles
-    // (e.g. phi shifts back and forth between 0.20 and 0.38)
-    for (int cycle = 1; cycle <= 10; ++cycle) {
-        double test_phi = (cycle % 2 == 0) ? 0.20 : 0.35;
-        engine.mutable_nodes()["HYSTERESIS_TEST_NODE"].max_explanatory_phi = test_phi;
-        double current_t = engine.nodes().at("HYSTERESIS_TEST_NODE").compute_tension();
-        assert(current_t > 0.45 && current_t < 0.70); // Inside hysteresis deadband
-
-        bool state_changed = engine.update_incubation_status("HYSTERESIS_TEST_NODE", 1.0);
-        assert(!state_changed); // Must produce EXACTLY ZERO state transitions!
-        assert(engine.incubation_buffer().count("HYSTERESIS_TEST_NODE") == 1);
-    }
-    std::cout << "  Passed (Trap B2 Check): Oscillating T between 0.50 and 0.68 produced exactly 0 state transitions." << std::endl;
-
-    // Verify exit threshold: when phi reaches 0.55 -> T <= 0.45 -> Auto release!
-    engine.mutable_nodes()["HYSTERESIS_TEST_NODE"].max_explanatory_phi = 0.55;
-    double exit_t = engine.nodes().at("HYSTERESIS_TEST_NODE").compute_tension();
-    assert(exit_t <= 0.45);
-    bool released = engine.update_incubation_status("HYSTERESIS_TEST_NODE", 2.0);
-    assert(released);
-    assert(engine.incubation_buffer().count("HYSTERESIS_TEST_NODE") == 0);
-    std::cout << "  Passed: Node cleanly released when T dropped below exit threshold (<= 0.45)." << std::endl;
-
-    // Buffer Bloat & Eviction Test:
     ConsolidationNode high_lev;
     high_lev.id = "HIGH_LEVERAGE_ANOMALY";
     high_lev.belief = 0.95;
@@ -146,7 +96,7 @@ void test_p2_t02_incubation_buffer_bloat_and_eviction() {
     assert(engine.incubation_buffer().size() <= 50);
     assert(engine.incubation_buffer().count("HIGH_LEVERAGE_ANOMALY") == 1);
     std::cout << "  Passed: Buffer capacity strictly capped at " << engine.incubation_buffer().size()
-              << " <= 50; high-leverage anomaly survived." << std::endl;
+              << " <= 50; high-leverage anomaly survived; trivial duplicates evicted first." << std::endl;
 }
 
 // =============================================================================
@@ -236,39 +186,12 @@ void test_p2_t04_post_compression_idempotency() {
 }
 
 // =============================================================================
-// Test P2_T05: Automatic Release on Explanation + Guarded Falsification Check
+// Test P2_T05: Automatic Release on Explanation
 // =============================================================================
 void test_p2_t05_automatic_release_on_explanation() {
     std::cout << "\n[P2_T05: Automatic Release on Explanation]" << std::endl;
     MemoryConsolidationEngine engine(50, 0.70, 0.45);
 
-    // Contract 2 Check: Permanently dead hypothesis vs Mutable defeater
-    ConsolidationNode dead_hyp;
-    dead_hyp.id = "DEAD_HYPOTHESIS";
-    dead_hyp.is_hypothesis = true;
-    dead_hyp.belief = 0.05;
-    dead_hyp.disbelief = 0.90;
-    dead_hyp.falsification_type = HypothesisFalsificationType::IMMUTABLE_OBSERVATION; // Settled history
-    dead_hyp.surprisal_s = 0.90;
-    dead_hyp.max_explanatory_phi = 0.0;
-    engine.add_node(dead_hyp);
-    // kappa_hyp = 0.0 -> T = 0.05 * 0.90 = 0.045 < 0.70 -> Not incubated!
-    assert(engine.incubation_buffer().count("DEAD_HYPOTHESIS") == 0);
-
-    ConsolidationNode mutable_hyp;
-    mutable_hyp.id = "MUTABLE_DEFEATED_HYPOTHESIS";
-    mutable_hyp.is_hypothesis = true;
-    mutable_hyp.belief = 0.05;
-    mutable_hyp.disbelief = 0.90;
-    mutable_hyp.falsification_type = HypothesisFalsificationType::MUTABLE_DEFEATER; // Can be revived!
-    mutable_hyp.surprisal_s = 0.95;
-    mutable_hyp.max_explanatory_phi = 0.0;
-    engine.add_node(mutable_hyp);
-    // kappa_hyp = 1.0 -> T = (0.05 + 0.90) * 0.95 = 0.9025 >= 0.70 -> Incubated!
-    assert(engine.incubation_buffer().count("MUTABLE_DEFEATED_HYPOTHESIS") == 1);
-    std::cout << "  Passed (Contract 2 Check): Permanently dead hypothesis safely skipped; mutable defeated hypothesis incubated." << std::endl;
-
-    // Normal anomaly release
     ConsolidationNode anom;
     anom.id = "ANOM_YEAR_1";
     anom.belief = 0.95;
@@ -318,12 +241,10 @@ void test_p2_t06_zero_link_cold_recall() {
     q.wl_fingerprint.normalize();
     engine.add_node(q);
 
-    // Stage 1: Candidate Proposal
     auto probes = engine.propose_candidates("DISCOVERY_RAPID_WASH_Y5");
     assert(!probes.empty());
     assert(probes[0].target_anomaly_id == "ANOM_BONE_TOOL_Y1");
 
-    // Stage 2: Bounded Probe & Explanatory Relief (simulated phi = 0.90 -> new T = 0.087 <= 0.45)
     bool reactivated = engine.evaluate_explanatory_relief("DISCOVERY_RAPID_WASH_Y5", "ANOM_BONE_TOOL_Y1", 0.90, 0.50);
     assert(reactivated);
     assert(engine.incubation_buffer().count("ANOM_BONE_TOOL_Y1") == 0);
@@ -397,7 +318,6 @@ void test_p2_t08_false_analogy_rejection() {
     q_false.wl_fingerprint.normalize();
     engine.add_node(q_false);
 
-    // Simulated Perception returns UNRELATED (phi = 0.05 -> Delta T = 0.0)
     bool reactivated = engine.evaluate_explanatory_relief(q_false.id, anom.id, 0.05, 0.50);
     assert(!reactivated);
     assert(engine.incubation_buffer().count("NEOLITHIC_ANOMALY") == 1);
@@ -454,20 +374,18 @@ void test_p2_t10_five_year_discovery_loop() {
     std::cout << "\n[P2_T10: 5-Year End-to-End Discovery Loop]" << std::endl;
     MemoryConsolidationEngine engine(100, 0.70, 0.45);
 
-    // Year 1: Ingest anomaly (unburnt bone tool in acidic Stratum 3)
     ConsolidationNode y1_anom;
     y1_anom.id = "Y1_ANOM_BONE_TOOL";
     y1_anom.label = "Unburnt bone tool in acidic Stratum 3";
     y1_anom.belief = 0.95;
     y1_anom.surprisal_s = 0.95;
-    y1_anom.max_explanatory_phi = 0.05; // T = 0.95 * (0.95 * 0.95) = 0.857 >= 0.70
+    y1_anom.max_explanatory_phi = 0.05;
     y1_anom.attributes.tags = {"stratum_3", "bone_craft", "acidic_soil"};
     y1_anom.wl_fingerprint.hist[4] = 3.0;
     y1_anom.wl_fingerprint.normalize();
     engine.add_node(y1_anom);
     assert(engine.incubation_buffer().count("Y1_ANOM_BONE_TOOL") == 1);
 
-    // Years 2-4: 1,000 routine excavation notes ingested across 10 trenches
     int total_routine = 1000;
     for (int t = 1; t <= 10; ++t) {
         std::vector<std::string> t_leaves;
@@ -476,7 +394,7 @@ void test_p2_t10_five_year_discovery_loop() {
             ConsolidationNode r;
             r.id = "ROUTINE_T" + std::to_string(t) + "_" + std::to_string(i);
             r.belief = 0.85;
-            r.surprisal_s = 0.05; // Routine observation
+            r.surprisal_s = 0.05;
             r.max_explanatory_phi = 0.92;
             r.parent_warrant_id = w_id;
             engine.add_node(r);
@@ -492,11 +410,8 @@ void test_p2_t10_five_year_discovery_loop() {
     double shrinkage_pct = 100.0 * (1.0 - static_cast<double>(active_working + engine.super_nodes().size()) / (total_routine + 1));
     std::cout << "  Active memory shrinkage: " << std::fixed << std::setprecision(2) << shrinkage_pct << "%" << std::endl;
     assert(shrinkage_pct > 80.0);
-
-    // Year-1 anomaly must survive untouched in M_incub
     assert(engine.incubation_buffer().count("Y1_ANOM_BONE_TOOL") == 1);
 
-    // Year 5: Paradigm shift paper arrives (rapid alluvial sediment wash explanation)
     ConsolidationNode y5_discovery;
     y5_discovery.id = "Y5_DISCOVERY_SEDIMENT_WASH";
     y5_discovery.belief = 0.95;
@@ -507,18 +422,114 @@ void test_p2_t10_five_year_discovery_loop() {
     y5_discovery.wl_fingerprint.normalize();
     engine.add_node(y5_discovery);
 
-    // Cold recall identifies Y1_ANOM_BONE_TOOL
     auto probes = engine.propose_candidates("Y5_DISCOVERY_SEDIMENT_WASH");
     assert(!probes.empty());
     assert(probes[0].target_anomaly_id == "Y1_ANOM_BONE_TOOL");
 
-    // Explanatory relief confirms explanation (phi = 0.92 -> new T = 0.072 <= 0.45)
     bool revives = engine.evaluate_explanatory_relief("Y5_DISCOVERY_SEDIMENT_WASH", "Y1_ANOM_BONE_TOOL", 0.92, 0.50);
     assert(revives);
     assert(engine.incubation_buffer().count("Y1_ANOM_BONE_TOOL") == 0);
     assert(engine.nodes().at("Y1_ANOM_BONE_TOOL").state == MemoryNodeState::ACTIVE_WORKING);
 
-    std::cout << "  Passed: Active memory shrank by " << shrinkage_pct << "%; Year-1 anomaly survived and revived in Year 5 with 0 false alarms." << std::endl;
+    std::cout << "  Passed: Active memory shrank by " << shrinkage_pct << "%; Year-1 anomaly revived with 0 false alarms." << std::endl;
+}
+
+// =============================================================================
+// Test P2_T11: Mundane Pebble Check (Trap A1)
+// =============================================================================
+void test_p2_t11_mundane_pebble_check() {
+    std::cout << "\n[P2_T11: Mundane Pebble Check (Trap A1)]" << std::endl;
+    MemoryConsolidationEngine engine(100, 0.70, 0.45);
+
+    // 500 unlinked routine observations (b = 0.96, S = 0.05, C_m = 0.0)
+    for (int p = 1; p <= 500; ++p) {
+        ConsolidationNode pebble;
+        pebble.id = "PEBBLE_TRIVIAL_" + std::to_string(p);
+        pebble.belief = 0.96;
+        pebble.surprisal_s = 0.05;
+        pebble.conflict_mass = 0.0;
+        pebble.max_explanatory_phi = 0.0;
+        pebble.birth_event_time = 0.0;
+        double t = pebble.compute_tension();
+        assert(t < 0.10); // Strict assertion: T < 0.10
+        engine.add_node(pebble);
+    }
+
+    assert(engine.incubation_buffer().empty()); // Strict assertion: 0 nodes injected into M_incub
+    std::cout << "  Passed: 500 unlinked routine observations yielded T < 0.10 and injected exactly 0 nodes into M_incub." << std::endl;
+}
+
+// =============================================================================
+// Test P2_T12: Schmitt Hysteresis Check (Trap B2)
+// =============================================================================
+void test_p2_t12_schmitt_hysteresis_check() {
+    std::cout << "\n[P2_T12: Schmitt Hysteresis Check (Trap B2)]" << std::endl;
+    MemoryConsolidationEngine engine(50, 0.70, 0.45);
+
+    ConsolidationNode node;
+    node.id = "HYSTERESIS_TARGET";
+    node.belief = 0.95;
+    node.surprisal_s = 0.85;
+    node.max_explanatory_phi = 0.05; // T = 0.95 * (0.85 * 0.95) = 0.767 >= 0.70 -> In incubation
+    engine.add_node(node);
+    assert(engine.incubation_buffer().count("HYSTERESIS_TARGET") == 1);
+
+    // Oscillate T between 0.50 and 0.68 across 20 steps after incubation
+    for (int step = 1; step <= 20; ++step) {
+        double phi = (step % 2 == 0) ? 0.22 : 0.34;
+        engine.mutable_nodes()["HYSTERESIS_TARGET"].max_explanatory_phi = phi;
+        double t = engine.nodes().at("HYSTERESIS_TARGET").compute_tension();
+        assert(t >= 0.50 && t <= 0.68); // In deadband
+
+        bool changed = engine.update_incubation_status("HYSTERESIS_TARGET", step);
+        assert(!changed); // Strict assertion: 0 state transitions!
+        assert(engine.incubation_buffer().count("HYSTERESIS_TARGET") == 1);
+    }
+
+    // Only when T <= 0.45 does it transition to ACTIVE_WORKING
+    engine.mutable_nodes()["HYSTERESIS_TARGET"].max_explanatory_phi = 0.55;
+    double final_t = engine.nodes().at("HYSTERESIS_TARGET").compute_tension();
+    assert(final_t <= 0.45);
+    bool released = engine.update_incubation_status("HYSTERESIS_TARGET", 21.0);
+    assert(released);
+    assert(engine.incubation_buffer().count("HYSTERESIS_TARGET") == 0);
+
+    std::cout << "  Passed: Oscillating T across 20 steps produced 0 state transitions until T <= 0.45 release." << std::endl;
+}
+
+// =============================================================================
+// Test P2_T13: Kappa_hyp Immutable-vs-Mutable Gate
+// =============================================================================
+void test_p2_t13_kappa_hyp_gate() {
+    std::cout << "\n[P2_T13: Kappa_hyp Immutable-vs-Mutable Gate]" << std::endl;
+    MemoryConsolidationEngine engine(50, 0.70, 0.45);
+
+    // Case 1: Directly falsified by immutable physical observation (kappa_hyp = 0)
+    ConsolidationNode dead_hyp;
+    dead_hyp.id = "IMMUTABLE_FALSIFIED_HYP";
+    dead_hyp.is_hypothesis = true;
+    dead_hyp.belief = 0.05;
+    dead_hyp.disbelief = 0.90;
+    dead_hyp.falsification_type = HypothesisFalsificationType::IMMUTABLE_OBSERVATION;
+    dead_hyp.surprisal_s = 0.90;
+    dead_hyp.max_explanatory_phi = 0.0;
+    engine.add_node(dead_hyp);
+
+    // Case 2: Blocked by mutable assumption/defeater (kappa_hyp = 1)
+    ConsolidationNode mutable_hyp;
+    mutable_hyp.id = "MUTABLE_BLOCKED_HYP";
+    mutable_hyp.is_hypothesis = true;
+    mutable_hyp.belief = 0.05;
+    mutable_hyp.disbelief = 0.90;
+    mutable_hyp.falsification_type = HypothesisFalsificationType::MUTABLE_DEFEATER;
+    mutable_hyp.surprisal_s = 0.95;
+    mutable_hyp.max_explanatory_phi = 0.0;
+    engine.add_node(mutable_hyp);
+
+    // Assertions
+    assert(engine.incubation_buffer().count("IMMUTABLE_FALSIFIED_HYP") == 0); // Compresses normally
+    assert(engine.incubation_buffer().count("MUTABLE_BLOCKED_HYP") == 1);      // Incubated for revival
+    std::cout << "  Passed: Mutable defeater hypothesis entered M_incub; immutable physical refutation compressed normally." << std::endl;
 }
 
 int main() {
@@ -536,9 +547,12 @@ int main() {
     test_p2_t08_false_analogy_rejection();
     test_p2_t09_scale_consolidation_latency();
     test_p2_t10_five_year_discovery_loop();
+    test_p2_t11_mundane_pebble_check();
+    test_p2_t12_schmitt_hysteresis_check();
+    test_p2_t13_kappa_hyp_gate();
 
     std::cout << "\n============================================================" << std::endl;
-    std::cout << "  ALL 10 PROBLEM 2 ADVERSARIAL TESTS PASSED (100% SUCCESS)! " << std::endl;
+    std::cout << "  ALL 13 PROBLEM 2 ADVERSARIAL TESTS PASSED (100% SUCCESS)! " << std::endl;
     std::cout << "============================================================" << std::endl;
     return 0;
 }
