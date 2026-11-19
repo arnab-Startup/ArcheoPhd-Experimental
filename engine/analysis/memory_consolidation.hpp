@@ -130,6 +130,7 @@ private:
     std::vector<std::string> rehydration_signals_;
 
     size_t k_max_incub_ = 50;
+    size_t overflow_drops_count_ = 0;
     double gamma_enter_ = 0.70; // Schmitt hysteresis enter threshold
     double gamma_exit_ = 0.45;  // Schmitt hysteresis exit threshold
     double theta_collapse_ = 0.30;
@@ -146,6 +147,8 @@ public:
 
     void set_k_max_incub(size_t k) { k_max_incub_ = k; }
     size_t get_k_max_incub() const { return k_max_incub_; }
+    size_t overflow_drops() const { return overflow_drops_count_; }
+    void reset_overflow_drops() { overflow_drops_count_ = 0; }
     double get_gamma_enter() const { return gamma_enter_; }
     double get_gamma_exit() const { return gamma_exit_; }
     const std::set<std::string>& incubation_buffer() const { return incubation_buffer_; }
@@ -157,7 +160,12 @@ public:
 
     void add_node(const ConsolidationNode& n) {
         nodes_[n.id] = n;
-        update_incubation_status(n.id, n.birth_event_time);
+        if (nodes_[n.id].state == MemoryNodeState::INCUBATING_ANOMALY) {
+            incubation_buffer_.insert(n.id);
+            enforce_incubation_capacity(n.birth_event_time);
+        } else {
+            update_incubation_status(n.id, n.birth_event_time);
+        }
     }
 
     double compute_incubation_priority(const std::string& id, double current_time) const {
@@ -212,6 +220,7 @@ public:
     }
 
     void enforce_incubation_capacity(double current_time) {
+        if (k_max_incub_ == 0) return; // Unbounded mode: zero silent drops
         while (incubation_buffer_.size() > k_max_incub_) {
             std::string min_id;
             double min_p = 1e18;
@@ -225,6 +234,7 @@ public:
             if (!min_id.empty()) {
                 incubation_buffer_.erase(min_id);
                 nodes_[min_id].state = MemoryNodeState::ACTIVE_WORKING;
+                overflow_drops_count_++;
             } else {
                 break;
             }
