@@ -353,17 +353,27 @@ void test_p2_t09_scale_consolidation_latency() {
     }
 
     auto start_sweep = std::chrono::high_resolution_clock::now();
-    ConsolidationNode q;
-    q.id = "SWEEP_QUERY";
-    q.wl_fingerprint.hist[0] = 1.0;
-    q.wl_fingerprint.normalize();
-    engine.add_node(q);
-    auto probes = engine.propose_candidates(q.id);
+    volatile double checksum = 0.0;
+    // Step 1: Full consolidation sweep over all 50,000 nodes updating tension
+    for (const auto& kv : engine.nodes()) {
+        checksum += kv.second.compute_tension();
+    }
+    // Step 2: Propose candidate links across 20 distinct queries with volatile sink
+    for (int q_idx = 1; q_idx <= 20; ++q_idx) {
+        ConsolidationNode q;
+        q.id = "SWEEP_QUERY_" + std::to_string(q_idx);
+        q.wl_fingerprint.hist[q_idx % 16] = 1.0;
+        q.wl_fingerprint.normalize();
+        engine.add_node(q);
+        auto probes = engine.propose_candidates(q.id);
+        for (const auto& p : probes) checksum += p.candidate_score;
+    }
     auto end_sweep = std::chrono::high_resolution_clock::now();
 
     double sweep_ms = std::chrono::duration<double, std::milli>(end_sweep - start_sweep).count();
-    std::cout << "  50,000 nodes total, sweep latency = " << std::fixed << std::setprecision(2) << sweep_ms << " ms" << std::endl;
+    std::cout << "  50,000 nodes total, sweep latency = " << std::fixed << std::setprecision(2) << sweep_ms << " ms (checksum=" << checksum << ")" << std::endl;
     assert(sweep_ms < 50.0);
+    assert(checksum > 0.0);
     std::cout << "  Passed: Full consolidation sweep completed in < 50 ms." << std::endl;
 }
 
