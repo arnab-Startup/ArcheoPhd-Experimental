@@ -23,6 +23,12 @@ enum class MemoryNodeState {
     ORPHANED_ANOMALY
 };
 
+enum class HypothesisFalsificationType {
+    NONE,
+    MUTABLE_DEFEATER,       // Defeated by mutable assumption/defeater (kappa_hyp = 1.0)
+    IMMUTABLE_OBSERVATION   // Settled history directly refuted by physical fact (kappa_hyp = 0.0)
+};
+
 struct AttributeTagSet {
     std::unordered_set<std::string> tags;
 
@@ -61,7 +67,7 @@ struct StructuralFingerprint {
 struct CompressedSuperNode {
     std::string id;
     std::string parent_warrant_id;
-    std::vector<std::string> root_ids; // Problem 1 Eq. 2A idempotency invariant
+    std::vector<std::string> root_ids; // Preserves Problem 1 Eq. 2A idempotency
     double mean_belief = 0.0;
     double mean_uncertainty = 1.0;
     int leaf_count = 0;
@@ -78,6 +84,9 @@ struct ConsolidationNode {
     double uncertainty = 0.5;
     double conflict_mass = 0.0;
     double max_explanatory_phi = 0.0;
+    double surprisal_s = 0.0; // Contract 1: Pure-core surprisal in [0, 1], defaults to 0.0
+    bool is_hypothesis = false;
+    HypothesisFalsificationType falsification_type = HypothesisFalsificationType::NONE; // Contract 2
     int deg_defeat = 0;
     int deg_conflict = 0;
     int total_degree = 0;
@@ -85,12 +94,25 @@ struct ConsolidationNode {
     double birth_event_time = 0.0;
     AttributeTagSet attributes;
     StructuralFingerprint wl_fingerprint;
+    std::vector<float> embedding; // Optional opaque semantic vector
     std::string parent_warrant_id;
     std::string super_node_id;
 
+    // Patched Equation 1: Bounded Tension with Pure-Core Surprisal & Guarded Defeaters
     double compute_tension() const {
+        double kappa_hyp = 0.0;
+        if (is_hypothesis) {
+            if (falsification_type == HypothesisFalsificationType::MUTABLE_DEFEATER) {
+                kappa_hyp = 1.0;
+            } else if (falsification_type == HypothesisFalsificationType::IMMUTABLE_OBSERVATION) {
+                kappa_hyp = 0.0;
+            }
+        }
+        double effective_mass = belief + kappa_hyp * disbelief;
         double gap = std::clamp(1.0 - max_explanatory_phi, 0.0, 1.0);
-        return belief * (gap + conflict_mass);
+        double bounded_gap = surprisal_s * gap;
+        double tension = effective_mass * std::max(bounded_gap, conflict_mass);
+        return std::clamp(tension, 0.0, 1.0);
     }
 };
 
@@ -108,7 +130,8 @@ private:
     std::vector<std::string> rehydration_signals_;
 
     size_t k_max_incub_ = 50;
-    double gamma_anom_ = 0.50;
+    double gamma_enter_ = 0.70; // Schmitt hysteresis enter threshold
+    double gamma_exit_ = 0.45;  // Schmitt hysteresis exit threshold
     double theta_collapse_ = 0.30;
     double beta_fast_ = 1.5;
     double beta_slow_ = 0.15;
@@ -118,11 +141,13 @@ private:
     size_t k_probe_max_ = 5;
 
 public:
-    explicit MemoryConsolidationEngine(size_t k_max_incub = 50, double gamma_anom = 0.50)
-        : k_max_incub_(k_max_incub), gamma_anom_(gamma_anom) {}
+    explicit MemoryConsolidationEngine(size_t k_max_incub = 50, double gamma_enter = 0.70, double gamma_exit = 0.45)
+        : k_max_incub_(k_max_incub), gamma_enter_(gamma_enter), gamma_exit_(gamma_exit) {}
 
     void set_k_max_incub(size_t k) { k_max_incub_ = k; }
     size_t get_k_max_incub() const { return k_max_incub_; }
+    double get_gamma_enter() const { return gamma_enter_; }
+    double get_gamma_exit() const { return gamma_exit_; }
     const std::set<std::string>& incubation_buffer() const { return incubation_buffer_; }
     const std::unordered_map<std::string, ConsolidationNode>& nodes() const { return nodes_; }
     std::unordered_map<std::string, ConsolidationNode>& mutable_nodes() { return nodes_; }
@@ -143,7 +168,6 @@ public:
         double tension = n.compute_tension();
         double leverage = 1.0 + eta_leverage_ * std::log(1.0 + n.deg_defeat + n.deg_conflict);
 
-        // Max cosine similarity against other incubated nodes
         double max_cos = 0.0;
         for (const auto& other_id : incubation_buffer_) {
             if (other_id == id) continue;
@@ -161,24 +185,30 @@ public:
         return tension * leverage * redundancy_discount * time_factor;
     }
 
-    void update_incubation_status(const std::string& id, double current_time) {
+    // Trap B2: Dual-Threshold Schmitt Trigger Hysteresis Gate
+    bool update_incubation_status(const std::string& id, double current_time) {
         auto it = nodes_.find(id);
-        if (it == nodes_.end()) return;
+        if (it == nodes_.end()) return false;
         auto& n = it->second;
 
         double t = n.compute_tension();
-        if (t >= gamma_anom_) {
-            if (n.state != MemoryNodeState::INCUBATING_ANOMALY) {
+        if (n.state != MemoryNodeState::INCUBATING_ANOMALY) {
+            // Must cross higher threshold to enter incubation
+            if (t >= gamma_enter_) {
                 n.state = MemoryNodeState::INCUBATING_ANOMALY;
                 incubation_buffer_.insert(id);
                 enforce_incubation_capacity(current_time);
+                return true; // State changed
             }
         } else {
-            if (n.state == MemoryNodeState::INCUBATING_ANOMALY) {
+            // Must fall below lower threshold to release from incubation
+            if (t <= gamma_exit_) {
                 n.state = MemoryNodeState::ACTIVE_WORKING;
                 incubation_buffer_.erase(id);
+                return true; // State changed
             }
         }
+        return false; // Hysteresis band (0.45 < t < 0.70): ZERO state transitions!
     }
 
     void enforce_incubation_capacity(double current_time) {
@@ -241,12 +271,12 @@ public:
                 sn.rehydration_signaled = true;
                 rehydration_signals_.push_back(sn.id);
 
-                // Elevate as a primary incubated anomaly node
                 ConsolidationNode orphan;
                 orphan.id = sn.id;
                 orphan.label = "Orphaned Cluster from " + warrant_id;
                 orphan.belief = sn.mean_belief;
                 orphan.uncertainty = sn.mean_uncertainty;
+                orphan.surprisal_s = 1.0; // High surprisal from sudden collapse
                 orphan.max_explanatory_phi = current_warrant_phi;
                 orphan.state = MemoryNodeState::INCUBATING_ANOMALY;
                 nodes_[orphan.id] = orphan;
@@ -311,13 +341,11 @@ public:
         double new_tension = a.compute_tension();
 
         double relief = std::max(0.0, old_tension - new_tension);
-        if (relief >= delta_relief_hurdle && new_tension < gamma_anom_) {
-            // Anomaly is explained! Release from incubation buffer
+        if (relief >= delta_relief_hurdle && new_tension <= gamma_exit_) {
             a.state = MemoryNodeState::ACTIVE_WORKING;
             incubation_buffer_.erase(anomaly_id);
             return true;
         }
-        // If not relieved, restore old phi
         if (relief < delta_relief_hurdle) {
             a.max_explanatory_phi = old_phi;
         }
