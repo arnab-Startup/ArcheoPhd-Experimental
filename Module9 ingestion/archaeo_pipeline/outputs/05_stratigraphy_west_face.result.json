@@ -1,0 +1,701 @@
+{
+  "intake": {
+    "image_id": "05_stratigraphy_west_face",
+    "file_name": "05_stratigraphy_west_face.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\05_stratigraphy_west_face.jpg",
+    "file_bytes": 52555,
+    "sha256": "6f1a799b04c5df115170940d240e7d6ee90d5f2cd0293ece30106ce7bbed768d",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 700,
+    "height_px": 427,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "stratigraphic_section",
+    "confidence": 0.94,
+    "routing_decision": "stratigraphy_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.0468,
+      "field_photo": 0.0128,
+      "stratigraphic_section": 0.94,
+      "wall_drawing": 0.0004
+    },
+    "top_margin": 0.8932,
+    "route_config": {
+      "routing_decision": "stratigraphy_processing_pipeline",
+      "pass1_tools": [
+        "polygon_segmentation",
+        "label_ocr",
+        "written_report_comparison"
+      ],
+      "pass2_focus": "draft_topology_ABOVE_BELOW_CUTS",
+      "guardrail_rules": [
+        "no_soil_mineralogy_claims",
+        "boundary_based_topology",
+        "flag_report_contradictions"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 26,
+    "full_text": "Figure10 Profile of stratigraphy west face M12 M11 M10 Layer1-a Layer1-b Layer2 burnt pahua Layer 3-a fire SCOO Layer4 fire scoop Layer 3-b asi Layer5-a-i ash Layer5-a-ii oven Layer5-b refuse pit refuse pits refuse pits Layer6 50cm"
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "accepted",
+    "all_checks_passed": true,
+    "needs_human_review": false,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "stratigraphic_section",
+    "ocr_labels": [
+      {
+        "label": "Layer1-a",
+        "bbox_px": [
+          324,
+          96,
+          384,
+          112
+        ],
+        "confidence": 0.9781
+      },
+      {
+        "label": "Layer1-b",
+        "bbox_px": [
+          324,
+          146,
+          384,
+          162
+        ],
+        "confidence": 0.987
+      },
+      {
+        "label": "Layer2",
+        "bbox_px": [
+          332,
+          182,
+          381,
+          199
+        ],
+        "confidence": 0.9911
+      },
+      {
+        "label": "Layer4",
+        "bbox_px": [
+          21,
+          236,
+          68,
+          248
+        ],
+        "confidence": 0.9869
+      },
+      {
+        "label": "fire",
+        "bbox_px": [
+          500,
+          221,
+          522,
+          232
+        ],
+        "confidence": 0.987
+      },
+      {
+        "label": "fire scoop",
+        "bbox_px": [
+          77,
+          234,
+          172,
+          248
+        ],
+        "confidence": 0.9425
+      },
+      {
+        "label": "refuse pit",
+        "bbox_px": [
+          580,
+          319,
+          642,
+          337
+        ],
+        "confidence": 0.9681
+      },
+      {
+        "label": "ash",
+        "bbox_px": [
+          62,
+          263,
+          86,
+          276
+        ],
+        "confidence": 0.955
+      },
+      {
+        "label": "refuse pits",
+        "bbox_px": [
+          118,
+          350,
+          184,
+          365
+        ],
+        "confidence": 0.9549
+      },
+      {
+        "label": "oven",
+        "bbox_px": [
+          31,
+          301,
+          62,
+          314
+        ],
+        "confidence": 0.9943
+      },
+      {
+        "label": "Layer5-b",
+        "bbox_px": [
+          354,
+          308,
+          413,
+          323
+        ],
+        "confidence": 0.9804
+      },
+      {
+        "label": "Layer6",
+        "bbox_px": [
+          268,
+          346,
+          318,
+          364
+        ],
+        "confidence": 0.9869
+      }
+    ],
+    "segmented_polygons": [
+      {
+        "context_id": "Layer1-a",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_001"
+        ],
+        "polygon_bboxes_px": [
+          [
+            19,
+            77,
+            680,
+            134
+          ]
+        ],
+        "label_bbox_px": [
+          324,
+          96,
+          384,
+          112
+        ],
+        "label_confidence": 0.9781
+      },
+      {
+        "context_id": "Layer1-b",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_002"
+        ],
+        "polygon_bboxes_px": [
+          [
+            19,
+            129,
+            680,
+            181
+          ]
+        ],
+        "label_bbox_px": [
+          324,
+          146,
+          384,
+          162
+        ],
+        "label_confidence": 0.987
+      },
+      {
+        "context_id": "Layer2",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_003"
+        ],
+        "polygon_bboxes_px": [
+          [
+            334,
+            178,
+            680,
+            200
+          ]
+        ],
+        "label_bbox_px": [
+          332,
+          182,
+          381,
+          199
+        ],
+        "label_confidence": 0.9911
+      },
+      {
+        "context_id": "UNLABELLED_REGION_04",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_004"
+        ],
+        "polygon_bboxes_px": [
+          [
+            19,
+            181,
+            347,
+            202
+          ]
+        ],
+        "label_bbox_px": [
+          19,
+          181,
+          347,
+          202
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "Layer4",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_005"
+        ],
+        "polygon_bboxes_px": [
+          [
+            20,
+            201,
+            679,
+            246
+          ]
+        ],
+        "label_bbox_px": [
+          21,
+          236,
+          68,
+          248
+        ],
+        "label_confidence": 0.9869
+      },
+      {
+        "context_id": "fire",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_006"
+        ],
+        "polygon_bboxes_px": [
+          [
+            463,
+            219,
+            511,
+            242
+          ]
+        ],
+        "label_bbox_px": [
+          500,
+          221,
+          522,
+          232
+        ],
+        "label_confidence": 0.987
+      },
+      {
+        "context_id": "UNLABELLED_REGION_07",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_007"
+        ],
+        "polygon_bboxes_px": [
+          [
+            303,
+            228,
+            382,
+            254
+          ]
+        ],
+        "label_bbox_px": [
+          303,
+          228,
+          382,
+          254
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "fire scoop",
+        "unit_type": "intrusive_cut",
+        "polygon_ids": [
+          "poly_008"
+        ],
+        "polygon_bboxes_px": [
+          [
+            110,
+            243,
+            182,
+            274
+          ]
+        ],
+        "label_bbox_px": [
+          77,
+          234,
+          172,
+          248
+        ],
+        "label_confidence": 0.9425
+      },
+      {
+        "context_id": "UNLABELLED_REGION_09",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_009"
+        ],
+        "polygon_bboxes_px": [
+          [
+            214,
+            246,
+            395,
+            273
+          ]
+        ],
+        "label_bbox_px": [
+          214,
+          246,
+          395,
+          273
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "UNLABELLED_REGION_10",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_010"
+        ],
+        "polygon_bboxes_px": [
+          [
+            425,
+            246,
+            443,
+            295
+          ]
+        ],
+        "label_bbox_px": [
+          425,
+          246,
+          443,
+          295
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "refuse pit",
+        "unit_type": "intrusive_cut",
+        "polygon_ids": [
+          "poly_011"
+        ],
+        "polygon_bboxes_px": [
+          [
+            435,
+            247,
+            672,
+            358
+          ]
+        ],
+        "label_bbox_px": [
+          580,
+          319,
+          642,
+          337
+        ],
+        "label_confidence": 0.9681
+      },
+      {
+        "context_id": "ash",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_012"
+        ],
+        "polygon_bboxes_px": [
+          [
+            24,
+            248,
+            161,
+            309
+          ]
+        ],
+        "label_bbox_px": [
+          62,
+          263,
+          86,
+          276
+        ],
+        "label_confidence": 0.955
+      },
+      {
+        "context_id": "refuse pits",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_013"
+        ],
+        "polygon_bboxes_px": [
+          [
+            138,
+            251,
+            425,
+            370
+          ]
+        ],
+        "label_bbox_px": [
+          118,
+          350,
+          184,
+          365
+        ],
+        "label_confidence": 0.9549
+      },
+      {
+        "context_id": "UNLABELLED_REGION_14",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_014"
+        ],
+        "polygon_bboxes_px": [
+          [
+            653,
+            262,
+            679,
+            302
+          ]
+        ],
+        "label_bbox_px": [
+          653,
+          262,
+          679,
+          302
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "UNLABELLED_REGION_15",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_015"
+        ],
+        "polygon_bboxes_px": [
+          [
+            20,
+            274,
+            127,
+            382
+          ]
+        ],
+        "label_bbox_px": [
+          20,
+          274,
+          127,
+          382
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "oven",
+        "unit_type": "intrusive_cut",
+        "polygon_ids": [
+          "poly_016"
+        ],
+        "polygon_bboxes_px": [
+          [
+            19,
+            289,
+            70,
+            328
+          ]
+        ],
+        "label_bbox_px": [
+          31,
+          301,
+          62,
+          314
+        ],
+        "label_confidence": 0.9943
+      },
+      {
+        "context_id": "Layer5-b",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_017"
+        ],
+        "polygon_bboxes_px": [
+          [
+            275,
+            296,
+            513,
+            391
+          ]
+        ],
+        "label_bbox_px": [
+          354,
+          308,
+          413,
+          323
+        ],
+        "label_confidence": 0.9804
+      },
+      {
+        "context_id": "Layer6",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_018"
+        ],
+        "polygon_bboxes_px": [
+          [
+            20,
+            306,
+            680,
+            412
+          ]
+        ],
+        "label_bbox_px": [
+          268,
+          346,
+          318,
+          364
+        ],
+        "label_confidence": 0.9869
+      }
+    ],
+    "draft_topology": [
+      {
+        "subject": "UNLABELLED_REGION_07",
+        "predicate": "ABOVE",
+        "object": "UNLABELLED_REGION_09",
+        "interface_bbox_px": [
+          319,
+          243,
+          377,
+          257
+        ],
+        "contact_pixels": 22
+      },
+      {
+        "subject": "UNLABELLED_REGION_09",
+        "predicate": "ABOVE",
+        "object": "refuse pits",
+        "interface_bbox_px": [
+          236,
+          249,
+          398,
+          276
+        ],
+        "contact_pixels": 44
+      },
+      {
+        "subject": "refuse pit",
+        "predicate": "CUTS",
+        "object": "UNLABELLED_REGION_10",
+        "interface_bbox_px": [
+          432,
+          249,
+          446,
+          296
+        ],
+        "contact_pixels": 29
+      },
+      {
+        "subject": "refuse pit",
+        "predicate": "CUTS",
+        "object": "UNLABELLED_REGION_14",
+        "interface_bbox_px": [
+          650,
+          260,
+          675,
+          305
+        ],
+        "contact_pixels": 15
+      },
+      {
+        "subject": "refuse pit",
+        "predicate": "CUTS",
+        "object": "Layer5-b",
+        "interface_bbox_px": [
+          432,
+          293,
+          515,
+          330
+        ],
+        "contact_pixels": 43
+      }
+    ],
+    "harris_dag": {
+      "node_count": 18,
+      "edge_count": 5,
+      "is_acyclic": true,
+      "cycles": [],
+      "topological_order_early_to_late": [
+        "Layer1-a",
+        "Layer1-b",
+        "Layer2",
+        "UNLABELLED_REGION_04",
+        "Layer4",
+        "fire",
+        "fire scoop",
+        "UNLABELLED_REGION_10",
+        "ash",
+        "refuse pits",
+        "UNLABELLED_REGION_14",
+        "UNLABELLED_REGION_15",
+        "oven",
+        "Layer5-b",
+        "Layer6",
+        "UNLABELLED_REGION_09",
+        "refuse pit",
+        "UNLABELLED_REGION_07"
+      ],
+      "graphml_path": "archaeo_pipeline\\outputs\\harris\\05_stratigraphy_west_face_harris.graphml"
+    },
+    "harris_graphml_path": "archaeo_pipeline\\outputs\\harris\\05_stratigraphy_west_face_harris.graphml",
+    "contradiction_alert": null,
+    "soil_composition": null
+  },
+  "vector_index": {
+    "indexed_image_id": "05_stratigraphy_west_face",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "stratigraphic section layer1-a layer1-b layer2 layer4 fire fire scoop refuse pit ash refuse pits oven layer5-b layer6 unlabelled_region_07 above unlabelled_regi"
+  }
+}

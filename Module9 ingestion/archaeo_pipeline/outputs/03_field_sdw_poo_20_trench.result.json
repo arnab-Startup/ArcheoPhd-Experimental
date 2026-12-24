@@ -1,0 +1,209 @@
+{
+  "intake": {
+    "image_id": "03_field_sdw_poo_20_trench",
+    "file_name": "03_field_sdw_poo_20_trench.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\03_field_sdw_poo_20_trench.jpg",
+    "file_bytes": 298852,
+    "sha256": "eb13e7213a39c14f6e5f4d0e31de85197d55537df785894d1e3cf1d67688ebfa",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 1720,
+    "height_px": 860,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "field_photo",
+    "confidence": 0.9829,
+    "routing_decision": "field_photo_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.0073,
+      "field_photo": 0.9829,
+      "stratigraphic_section": 0.0073,
+      "wall_drawing": 0.0024
+    },
+    "top_margin": 0.9756,
+    "route_config": {
+      "routing_decision": "field_photo_processing_pipeline",
+      "pass1_tools": [
+        "field_slate_ocr",
+        "ranging_pole_detection",
+        "north_arrow_detection"
+      ],
+      "pass2_focus": "visible_features, excavation_context",
+      "guardrail_rules": [
+        "unreadable_slate_triggers_review",
+        "no_unsupported_feature_interpretations",
+        "context_priority_retrieval"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 4,
+    "full_text": "SDW-POO-20 2777 2020G25 52005AB"
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "accepted",
+    "all_checks_passed": true,
+    "needs_human_review": false,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "field_photo",
+    "ocr_context": {
+      "raw_text": "SDW-POO-20 | 2777 | 2020G25 | 52005AB",
+      "parsed_site": "SDW-POO-20",
+      "parsed_trench": null,
+      "parsed_layer": null,
+      "parsed_sector": null,
+      "ocr_confidence": 0.954,
+      "ocr_coordinates": [
+        {
+          "text": "SDW-POO-20",
+          "bbox_px": [
+            535,
+            123,
+            684,
+            179
+          ],
+          "confidence": 0.9232
+        },
+        {
+          "text": "2777",
+          "bbox_px": [
+            663,
+            150,
+            713,
+            184
+          ],
+          "confidence": 0.902
+        },
+        {
+          "text": "2020G25",
+          "bbox_px": [
+            539,
+            167,
+            637,
+            213
+          ],
+          "confidence": 0.9925
+        },
+        {
+          "text": "52005AB",
+          "bbox_px": [
+            549,
+            200,
+            657,
+            251
+          ],
+          "confidence": 0.9982
+        }
+      ]
+    },
+    "signboards": [
+      {
+        "signboard_id": "slate_001",
+        "raw_text": "SDW-POO-20 | 2777 | 2020G25 | 52005AB",
+        "bbox_px": [
+          535,
+          123,
+          713,
+          251
+        ],
+        "confidence": 0.954,
+        "needs_human_review": false,
+        "lines": [
+          {
+            "text": "SDW-POO-20",
+            "confidence": 0.9232,
+            "bbox_px": [
+              535,
+              123,
+              684,
+              179
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "2777",
+            "confidence": 0.902,
+            "bbox_px": [
+              663,
+              150,
+              713,
+              184
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "2020G25",
+            "confidence": 0.9925,
+            "bbox_px": [
+              539,
+              167,
+              637,
+              213
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "52005AB",
+            "confidence": 0.9982,
+            "bbox_px": [
+              549,
+              200,
+              657,
+              251
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          }
+        ]
+      }
+    ],
+    "context_tags": [],
+    "ranging_pole_detected": false,
+    "ranging_poles": [],
+    "north_arrow_detected": false,
+    "visible_features": [],
+    "needs_human_review": false
+  },
+  "vector_index": {
+    "indexed_image_id": "03_field_sdw_poo_20_trench",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "field photo sdw-poo-20 | 2777 | 2020g25 | 52005ab sdw-poo-20"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "intake": {
+    "image_id": "01_evidence_sherd_ruler",
+    "file_name": "01_evidence_sherd_ruler.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\01_evidence_sherd_ruler.jpg",
+    "file_bytes": 75810,
+    "sha256": "778e5b58edb6267646d02e2741beb94e49a2c853a6a18d576cb9495930ffae3c",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 1291,
+    "height_px": 860,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "evidence_image",
+    "confidence": 0.9803,
+    "routing_decision": "evidence_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.9803,
+      "field_photo": 0.0109,
+      "stratigraphic_section": 0.0044,
+      "wall_drawing": 0.0044
+    },
+    "top_margin": 0.9694,
+    "route_config": {
+      "routing_decision": "evidence_processing_pipeline",
+      "pass1_tools": [
+        "foreground_masking",
+        "artifact_segmentation",
+        "scale_bar_detection"
+      ],
+      "pass2_focus": "morphology, vessel_parts, surface_treatments, dominant_colors, taphonomy_flags",
+      "guardrail_rules": [
+        "no_visual_provenance",
+        "no_chemical_composition",
+        "no_absolute_dates",
+        "scale_calibration_gate"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 1,
+    "full_text": "2m23CE4M6513836"
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "accepted",
+    "all_checks_passed": true,
+    "needs_human_review": false,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "evidence_image",
+    "bounding_box_px": [
+      402,
+      244,
+      1024,
+      679
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "art_001",
+        "bounding_box_px": [
+          402,
+          244,
+          1024,
+          679
+        ],
+        "mask_area_px": 187536,
+        "major_axis_px": 626.19,
+        "minor_axis_px": 404.28,
+        "dominant_color_profile": "terracotta_red",
+        "confidence": 0.9,
+        "estimated_length_mm": null,
+        "estimated_width_mm": null,
+        "morphology": {
+          "vessel_part": "requires_vlm_or_human_review",
+          "surface_treatment": "requires_vlm_or_human_review",
+          "dominant_color_profile": "terracotta_red"
+        },
+        "taphonomy_flags": []
+      }
+    ],
+    "scale_bar_detected": true,
+    "scale_calibrated": false,
+    "px_per_mm": null,
+    "estimated_length_mm": null,
+    "scale_references": [
+      {
+        "scale_id": "scale_001",
+        "bbox_px": [
+          188,
+          183,
+          364,
+          860
+        ],
+        "calibration": {
+          "calibrated": false,
+          "px_per_mm": null,
+          "reason": "no_confirmed_cm_unit_label"
+        },
+        "ocr_labels": [
+          {
+            "text": "2m23CE4M6513836",
+            "confidence": 0.9125,
+            "bbox_px": [
+              233,
+              276,
+              309,
+              775
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          }
+        ]
+      }
+    ],
+    "morphology": {
+      "vessel_part": "requires_vlm_or_human_review",
+      "surface_treatment": "requires_vlm_or_human_review",
+      "dominant_color_profile": "terracotta_red"
+    },
+    "taphonomy_flags": [],
+    "material_claim": null,
+    "absolute_date": null
+  },
+  "vector_index": {
+    "indexed_image_id": "01_evidence_sherd_ruler",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "evidence image requires_vlm_or_human_review requires_vlm_or_human_review terracotta_red terracotta_red 2m23ce4m6513836"
+  }
+}

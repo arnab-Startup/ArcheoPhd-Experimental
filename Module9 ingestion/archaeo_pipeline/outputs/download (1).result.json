@@ -1,0 +1,544 @@
+{
+  "intake": {
+    "image_id": "download (1)",
+    "file_name": "download (1).png",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\download (1).png",
+    "file_bytes": 201207,
+    "sha256": "716a4760b926b54739bd8756163e9b75bda8d8755b41c00c380f8ed838791b71",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 1408,
+    "height_px": 768,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": true,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "unknown_or_mixed",
+    "confidence": 0.49,
+    "routing_decision": "human_review_queue",
+    "needs_human_review": true,
+    "category_probabilities": {
+      "evidence_image": 0.7562,
+      "field_photo": 0.2061,
+      "stratigraphic_section": 0.0308,
+      "wall_drawing": 0.0069
+    },
+    "top_margin": 0.5501,
+    "route_config": {
+      "routing_decision": "human_review_queue",
+      "pass1_tools": [
+        "ocr_extraction_only"
+      ],
+      "pass2_focus": "flag_for_human_triage",
+      "guardrail_rules": [
+        "require_human_category_assignment"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 38,
+    "full_text": "RAWEVIDENCE PASS1:LOCALCV&OCR PASS2:VLM+GUARDRAILS VERIFIEDOUTPUTS (0,0) StrictJSON No Box,No Schema Claim Artifacts Visual+SemanticClusters (-9,8) (0,~3) Exact Bounding Boxes Rock Art ext Ceramicsh he Exstof the took tuithouttwo Context- Confidence Injected Raw OCR Anchors Foreground Mask Gate VLM GroundedViewer PDF Plates NoBox, Null on Dates No Claim &Materials VisualVectors Field Slates Human Override Log"
+  },
+  "pass2_execution": {
+    "provider": "category_router_abstained",
+    "model": null,
+    "status": "routed_to_human_review"
+  },
+  "guardrail_validation": {
+    "status": "flagged_for_review",
+    "all_checks_passed": true,
+    "needs_human_review": true,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "unknown_or_mixed",
+    "needs_human_review": true,
+    "ocr_tokens": [
+      {
+        "text": "RAWEVIDENCE",
+        "confidence": 0.9963,
+        "bbox_px": [
+          53,
+          23,
+          220,
+          46
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "PASS1:LOCALCV&OCR",
+        "confidence": 0.9792,
+        "bbox_px": [
+          365,
+          23,
+          631,
+          46
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "PASS2:VLM+GUARDRAILS",
+        "confidence": 0.9848,
+        "bbox_px": [
+          754,
+          23,
+          1050,
+          46
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "VERIFIEDOUTPUTS",
+        "confidence": 0.9939,
+        "bbox_px": [
+          1142,
+          23,
+          1347,
+          46
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "(0,0)",
+        "confidence": 0.8721,
+        "bbox_px": [
+          536,
+          171,
+          564,
+          186
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "StrictJSON",
+        "confidence": 0.9916,
+        "bbox_px": [
+          781,
+          174,
+          886,
+          197
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "No Box,No",
+        "confidence": 0.9279,
+        "bbox_px": [
+          930,
+          174,
+          1031,
+          198
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Schema",
+        "confidence": 0.9893,
+        "bbox_px": [
+          793,
+          196,
+          873,
+          223
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Claim",
+        "confidence": 0.9874,
+        "bbox_px": [
+          951,
+          195,
+          1010,
+          222
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Artifacts",
+        "confidence": 0.986,
+        "bbox_px": [
+          96,
+          208,
+          178,
+          234
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Visual+SemanticClusters",
+        "confidence": 0.9942,
+        "bbox_px": [
+          1126,
+          264,
+          1360,
+          289
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "(-9,8)",
+        "confidence": 0.67,
+        "bbox_px": [
+          639,
+          283,
+          677,
+          301
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": true
+      },
+      {
+        "text": "(0,~3)",
+        "confidence": 0.6638,
+        "bbox_px": [
+          639,
+          297,
+          674,
+          312
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": true
+      },
+      {
+        "text": "Exact Bounding",
+        "confidence": 0.9715,
+        "bbox_px": [
+          534,
+          323,
+          676,
+          353
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Boxes",
+        "confidence": 0.9976,
+        "bbox_px": [
+          576,
+          350,
+          635,
+          374
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Rock Art",
+        "confidence": 0.9466,
+        "bbox_px": [
+          97,
+          375,
+          179,
+          399
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "ext",
+        "confidence": 0.9912,
+        "bbox_px": [
+          540,
+          398,
+          565,
+          414
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Ceramicsh",
+        "confidence": 0.9929,
+        "bbox_px": [
+          598,
+          396,
+          675,
+          416
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "he",
+        "confidence": 0.9952,
+        "bbox_px": [
+          540,
+          421,
+          563,
+          437
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Exstof the",
+        "confidence": 0.9283,
+        "bbox_px": [
+          597,
+          418,
+          670,
+          438
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "took",
+        "confidence": 0.9862,
+        "bbox_px": [
+          540,
+          444,
+          574,
+          459
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "tuithouttwo",
+        "confidence": 0.8731,
+        "bbox_px": [
+          598,
+          443,
+          672,
+          460
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Context-",
+        "confidence": 0.9957,
+        "bbox_px": [
+          947,
+          439,
+          1029,
+          463
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Confidence",
+        "confidence": 0.9961,
+        "bbox_px": [
+          778,
+          452,
+          887,
+          476
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Injected",
+        "confidence": 0.982,
+        "bbox_px": [
+          950,
+          463,
+          1027,
+          487
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Raw OCR Anchors",
+        "confidence": 0.9479,
+        "bbox_px": [
+          523,
+          474,
+          689,
+          500
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Foreground Mask",
+        "confidence": 0.9759,
+        "bbox_px": [
+          323,
+          484,
+          484,
+          513
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Gate",
+        "confidence": 0.9969,
+        "bbox_px": [
+          808,
+          477,
+          856,
+          499
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "VLM",
+        "confidence": 0.9948,
+        "bbox_px": [
+          966,
+          486,
+          1012,
+          508
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "GroundedViewer",
+        "confidence": 0.9957,
+        "bbox_px": [
+          1163,
+          485,
+          1322,
+          510
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "PDF Plates",
+        "confidence": 0.9789,
+        "bbox_px": [
+          87,
+          540,
+          187,
+          566
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "NoBox,",
+        "confidence": 0.9835,
+        "bbox_px": [
+          794,
+          572,
+          867,
+          600
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Null on Dates",
+        "confidence": 0.9619,
+        "bbox_px": [
+          920,
+          573,
+          1041,
+          599
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "No Claim",
+        "confidence": 0.957,
+        "bbox_px": [
+          789,
+          598,
+          875,
+          622
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "&Materials",
+        "confidence": 0.9844,
+        "bbox_px": [
+          929,
+          598,
+          1033,
+          621
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "VisualVectors",
+        "confidence": 0.9912,
+        "bbox_px": [
+          541,
+          622,
+          669,
+          645
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Field Slates",
+        "confidence": 0.9828,
+        "bbox_px": [
+          84,
+          705,
+          190,
+          731
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "Human Override Log",
+        "confidence": 0.9521,
+        "bbox_px": [
+          1149,
+          709,
+          1335,
+          735
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      }
+    ]
+  },
+  "vector_index": {
+    "indexed_image_id": "download (1)",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "unknown or mixed rawevidence pass1:localcv&ocr pass2:vlm+guardrails verifiedoutputs (0,0) strictjson no box,no schema claim artifacts visual+semanticclusters (-"
+  }
+}

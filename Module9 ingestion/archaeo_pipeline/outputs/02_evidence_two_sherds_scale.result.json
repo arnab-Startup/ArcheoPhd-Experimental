@@ -1,0 +1,216 @@
+{
+  "intake": {
+    "image_id": "02_evidence_two_sherds_scale",
+    "file_name": "02_evidence_two_sherds_scale.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\02_evidence_two_sherds_scale.jpg",
+    "file_bytes": 97102,
+    "sha256": "243c3e7d02a9b16fb9cf78e1fc9021b3e0446d78721b9614ba99dc93898c890f",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 1204,
+    "height_px": 860,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "evidence_image",
+    "confidence": 0.9926,
+    "routing_decision": "evidence_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.9926,
+      "field_photo": 0.0067,
+      "stratigraphic_section": 0.0004,
+      "wall_drawing": 0.0004
+    },
+    "top_margin": 0.9859,
+    "route_config": {
+      "routing_decision": "evidence_processing_pipeline",
+      "pass1_tools": [
+        "foreground_masking",
+        "artifact_segmentation",
+        "scale_bar_detection"
+      ],
+      "pass2_focus": "morphology, vessel_parts, surface_treatments, dominant_colors, taphonomy_flags",
+      "guardrail_rules": [
+        "no_visual_provenance",
+        "no_chemical_composition",
+        "no_absolute_dates",
+        "scale_calibration_gate"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 3,
+    "full_text": "O cm 5"
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "accepted",
+    "all_checks_passed": true,
+    "needs_human_review": false,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "evidence_image",
+    "bounding_box_px": [
+      58,
+      163,
+      680,
+      573
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "art_001",
+        "bounding_box_px": [
+          58,
+          163,
+          680,
+          573
+        ],
+        "mask_area_px": 212553,
+        "major_axis_px": 666.32,
+        "minor_axis_px": 439.02,
+        "dominant_color_profile": "terracotta_red",
+        "confidence": 0.9,
+        "estimated_length_mm": 90.04,
+        "estimated_width_mm": 59.33,
+        "morphology": {
+          "vessel_part": "requires_vlm_or_human_review",
+          "surface_treatment": "requires_vlm_or_human_review",
+          "dominant_color_profile": "terracotta_red"
+        },
+        "taphonomy_flags": []
+      },
+      {
+        "artifact_id": "art_002",
+        "bounding_box_px": [
+          743,
+          196,
+          1144,
+          534
+        ],
+        "mask_area_px": 103230,
+        "major_axis_px": 399.88,
+        "minor_axis_px": 380.25,
+        "dominant_color_profile": "terracotta_red",
+        "confidence": 0.9,
+        "estimated_length_mm": 54.04,
+        "estimated_width_mm": 51.39,
+        "morphology": {
+          "vessel_part": "requires_vlm_or_human_review",
+          "surface_treatment": "requires_vlm_or_human_review",
+          "dominant_color_profile": "terracotta_red"
+        },
+        "taphonomy_flags": []
+      }
+    ],
+    "scale_bar_detected": true,
+    "scale_calibrated": true,
+    "px_per_mm": 7.4,
+    "estimated_length_mm": 90.04,
+    "scale_references": [
+      {
+        "scale_id": "scale_001",
+        "bbox_px": [
+          413,
+          680,
+          838,
+          773
+        ],
+        "calibration": {
+          "calibrated": true,
+          "px_per_mm": 7.4,
+          "block_widths_px": [
+            75.0,
+            72.0,
+            75.0,
+            72.0,
+            76.0
+          ],
+          "block_width_cv": 0.0226,
+          "assumed_bar_length_mm": 50.0
+        },
+        "ocr_labels": [
+          {
+            "text": "O",
+            "confidence": 0.5266,
+            "bbox_px": [
+              434,
+              736,
+              452,
+              759
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": true
+          },
+          {
+            "text": "cm",
+            "confidence": 0.9884,
+            "bbox_px": [
+              596,
+              735,
+              649,
+              763
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "5",
+            "confidence": 0.9996,
+            "bbox_px": [
+              799,
+              731,
+              822,
+              761
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          }
+        ]
+      }
+    ],
+    "morphology": {
+      "vessel_part": "requires_vlm_or_human_review",
+      "surface_treatment": "requires_vlm_or_human_review",
+      "dominant_color_profile": "terracotta_red"
+    },
+    "taphonomy_flags": [],
+    "material_claim": null,
+    "absolute_date": null
+  },
+  "vector_index": {
+    "indexed_image_id": "02_evidence_two_sherds_scale",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "evidence image requires_vlm_or_human_review requires_vlm_or_human_review terracotta_red terracotta_red terracotta_red o cm 5"
+  }
+}

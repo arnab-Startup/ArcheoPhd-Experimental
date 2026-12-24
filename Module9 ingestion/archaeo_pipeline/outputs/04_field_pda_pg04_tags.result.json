@@ -1,0 +1,383 @@
+{
+  "intake": {
+    "image_id": "04_field_pda_pg04_tags",
+    "file_name": "04_field_pda_pg04_tags.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\04_field_pda_pg04_tags.jpg",
+    "file_bytes": 201942,
+    "sha256": "de771838993ff97b1972e48644834c7212808fab41387419566470eb02e8774a",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 1291,
+    "height_px": 860,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "field_photo",
+    "confidence": 0.9881,
+    "routing_decision": "field_photo_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.009,
+      "field_photo": 0.9881,
+      "stratigraphic_section": 0.0022,
+      "wall_drawing": 0.0007
+    },
+    "top_margin": 0.9791,
+    "route_config": {
+      "routing_decision": "field_photo_processing_pipeline",
+      "pass1_tools": [
+        "field_slate_ocr",
+        "ranging_pole_detection",
+        "north_arrow_detection"
+      ],
+      "pass2_focus": "visible_features, excavation_context",
+      "guardrail_rules": [
+        "unreadable_slate_triggers_review",
+        "no_unsupported_feature_interpretations",
+        "context_priority_retrieval"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 10,
+    "full_text": "US212 -u5222 US205 U6206 PDA PG 04 230904 SETT2 US204 T10 RR41"
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "flagged_for_review",
+    "all_checks_passed": true,
+    "needs_human_review": true,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "field_photo",
+    "ocr_context": {
+      "raw_text": "US212 | -u5222 | US205 | U6206 | PDA PG 04 | 230904 | SETT2 | US204 | T10 | RR41",
+      "parsed_site": "PDA PG 04",
+      "parsed_trench": "T10",
+      "parsed_layer": "US 212, US 205, US 204",
+      "parsed_sector": "SETT2",
+      "ocr_confidence": 0.9045,
+      "ocr_coordinates": [
+        {
+          "text": "US212",
+          "bbox_px": [
+            702,
+            27,
+            761,
+            53
+          ],
+          "confidence": 0.8803
+        },
+        {
+          "text": "-u5222",
+          "bbox_px": [
+            465,
+            261,
+            556,
+            306
+          ],
+          "confidence": 0.6796
+        },
+        {
+          "text": "US205",
+          "bbox_px": [
+            904,
+            323,
+            975,
+            346
+          ],
+          "confidence": 0.847
+        },
+        {
+          "text": "U6206",
+          "bbox_px": [
+            282,
+            332,
+            346,
+            359
+          ],
+          "confidence": 0.8683
+        },
+        {
+          "text": "PDA PG 04",
+          "bbox_px": [
+            137,
+            482,
+            400,
+            540
+          ],
+          "confidence": 0.9831
+        },
+        {
+          "text": "230904",
+          "bbox_px": [
+            139,
+            527,
+            373,
+            584
+          ],
+          "confidence": 0.9973
+        },
+        {
+          "text": "SETT2",
+          "bbox_px": [
+            170,
+            572,
+            360,
+            626
+          ],
+          "confidence": 0.9886
+        },
+        {
+          "text": "US204",
+          "bbox_px": [
+            680,
+            567,
+            742,
+            592
+          ],
+          "confidence": 0.819
+        },
+        {
+          "text": "T10",
+          "bbox_px": [
+            218,
+            625,
+            338,
+            685
+          ],
+          "confidence": 0.9902
+        },
+        {
+          "text": "RR41",
+          "bbox_px": [
+            724,
+            664,
+            857,
+            710
+          ],
+          "confidence": 0.992
+        }
+      ]
+    },
+    "signboards": [
+      {
+        "signboard_id": "slate_001",
+        "raw_text": "PDA PG 04 | 230904 | SETT2 | T10",
+        "bbox_px": [
+          137,
+          482,
+          400,
+          685
+        ],
+        "confidence": 0.9898,
+        "needs_human_review": false,
+        "lines": [
+          {
+            "text": "PDA PG 04",
+            "confidence": 0.9831,
+            "bbox_px": [
+              137,
+              482,
+              400,
+              540
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "230904",
+            "confidence": 0.9973,
+            "bbox_px": [
+              139,
+              527,
+              373,
+              584
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "SETT2",
+            "confidence": 0.9886,
+            "bbox_px": [
+              170,
+              572,
+              360,
+              626
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          },
+          {
+            "text": "T10",
+            "confidence": 0.9902,
+            "bbox_px": [
+              218,
+              625,
+              338,
+              685
+            ],
+            "source": "rapidocr_onnx_v4",
+            "needs_human_review": false
+          }
+        ]
+      }
+    ],
+    "context_tags": [
+      {
+        "text": "US212",
+        "confidence": 0.8803,
+        "bbox_px": [
+          702,
+          27,
+          761,
+          53
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "-u5222",
+        "confidence": 0.6796,
+        "bbox_px": [
+          465,
+          261,
+          556,
+          306
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": true
+      },
+      {
+        "text": "US205",
+        "confidence": 0.847,
+        "bbox_px": [
+          904,
+          323,
+          975,
+          346
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "U6206",
+        "confidence": 0.8683,
+        "bbox_px": [
+          282,
+          332,
+          346,
+          359
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "US204",
+        "confidence": 0.819,
+        "bbox_px": [
+          680,
+          567,
+          742,
+          592
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      },
+      {
+        "text": "RR41",
+        "confidence": 0.992,
+        "bbox_px": [
+          724,
+          664,
+          857,
+          710
+        ],
+        "source": "rapidocr_onnx_v4",
+        "needs_human_review": false
+      }
+    ],
+    "ranging_pole_detected": true,
+    "ranging_poles": [
+      {
+        "pole_id": "pole_001",
+        "bbox_px": [
+          1009,
+          192,
+          1057,
+          402
+        ],
+        "confidence": 0.78
+      },
+      {
+        "pole_id": "pole_002",
+        "bbox_px": [
+          1041,
+          564,
+          1086,
+          794
+        ],
+        "confidence": 0.78
+      },
+      {
+        "pole_id": "pole_003",
+        "bbox_px": [
+          572,
+          790,
+          819,
+          858
+        ],
+        "confidence": 0.78
+      },
+      {
+        "pole_id": "pole_004",
+        "bbox_px": [
+          128,
+          807,
+          371,
+          847
+        ],
+        "confidence": 0.78
+      }
+    ],
+    "north_arrow_detected": false,
+    "visible_features": [],
+    "needs_human_review": true
+  },
+  "vector_index": {
+    "indexed_image_id": "04_field_pda_pg04_tags",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "field photo us212 | -u5222 | us205 | u6206 | pda pg 04 | 230904 | sett2 | us204 | t10 | rr41 pda pg 04 t10 us 212, us 205, us 204 sett2 ranging pole scale"
+  }
+}

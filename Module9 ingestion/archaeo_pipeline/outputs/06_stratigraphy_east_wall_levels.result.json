@@ -1,0 +1,364 @@
+{
+  "intake": {
+    "image_id": "06_stratigraphy_east_wall_levels",
+    "file_name": "06_stratigraphy_east_wall_levels.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\06_stratigraphy_east_wall_levels.jpg",
+    "file_bytes": 103761,
+    "sha256": "6b6a9f72e2baeb8b5dd3e0e83d0a93c029cfa3bb1659ccc7d417e9488e089e55",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 1600,
+    "height_px": 750,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "stratigraphic_section",
+    "confidence": 0.94,
+    "routing_decision": "stratigraphy_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.0468,
+      "field_photo": 0.0128,
+      "stratigraphic_section": 0.94,
+      "wall_drawing": 0.0004
+    },
+    "top_margin": 0.8932,
+    "route_config": {
+      "routing_decision": "stratigraphy_processing_pipeline",
+      "pass1_tools": [
+        "polygon_segmentation",
+        "label_ocr",
+        "written_report_comparison"
+      ],
+      "pass2_focus": "draft_topology_ABOVE_BELOW_CUTS",
+      "guardrail_rules": [
+        "no_soil_mineralogy_claims",
+        "boundary_based_topology",
+        "flag_report_contradictions"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 35,
+    "full_text": "EastWallofExcavation N106E126 N105E126 LineLevel LevelA LevelB A B LevelC A C B B LevelD B Channel D Feature D C LevelE C LevelF E Bottomof C Excavation D =rock D F 10cm E E Pit feature"
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "accepted",
+    "all_checks_passed": true,
+    "needs_human_review": false,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "stratigraphic_section",
+    "ocr_labels": [
+      {
+        "label": "B",
+        "bbox_px": [
+          368,
+          136,
+          385,
+          156
+        ],
+        "confidence": 0.9982
+      },
+      {
+        "label": "Feature",
+        "bbox_px": [
+          955,
+          333,
+          1034,
+          360
+        ],
+        "confidence": 0.9944
+      },
+      {
+        "label": "A",
+        "bbox_px": [
+          994,
+          210,
+          1010,
+          230
+        ],
+        "confidence": 0.9958
+      },
+      {
+        "label": "E",
+        "bbox_px": [
+          446,
+          412,
+          462,
+          432
+        ],
+        "confidence": 0.997
+      },
+      {
+        "label": "D",
+        "bbox_px": [
+          1445,
+          469,
+          1457,
+          485
+        ],
+        "confidence": 0.9968
+      },
+      {
+        "label": "F",
+        "bbox_px": [
+          621,
+          529,
+          637,
+          547
+        ],
+        "confidence": 0.998
+      }
+    ],
+    "segmented_polygons": [
+      {
+        "context_id": "B",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_001",
+          "poly_002"
+        ],
+        "polygon_bboxes_px": [
+          [
+            214,
+            77,
+            811,
+            191
+          ],
+          [
+            214,
+            87,
+            1522,
+            395
+          ]
+        ],
+        "label_bbox_px": [
+          368,
+          136,
+          385,
+          156
+        ],
+        "label_confidence": 0.9982
+      },
+      {
+        "context_id": "Feature",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_003"
+        ],
+        "polygon_bboxes_px": [
+          [
+            214,
+            115,
+            1522,
+            512
+          ]
+        ],
+        "label_bbox_px": [
+          955,
+          333,
+          1034,
+          360
+        ],
+        "label_confidence": 0.9944
+      },
+      {
+        "context_id": "A",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_004"
+        ],
+        "polygon_bboxes_px": [
+          [
+            831,
+            183,
+            1103,
+            232
+          ]
+        ],
+        "label_bbox_px": [
+          994,
+          210,
+          1010,
+          230
+        ],
+        "label_confidence": 0.9958
+      },
+      {
+        "context_id": "UNLABELLED_REGION_05",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_005"
+        ],
+        "polygon_bboxes_px": [
+          [
+            1149,
+            203,
+            1522,
+            253
+          ]
+        ],
+        "label_bbox_px": [
+          1149,
+          203,
+          1522,
+          253
+        ],
+        "label_confidence": 0.45
+      },
+      {
+        "context_id": "E",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_006",
+          "poly_007"
+        ],
+        "polygon_bboxes_px": [
+          [
+            214,
+            232,
+            1173,
+            623
+          ],
+          [
+            214,
+            377,
+            1522,
+            679
+          ]
+        ],
+        "label_bbox_px": [
+          446,
+          412,
+          462,
+          432
+        ],
+        "label_confidence": 0.997
+      },
+      {
+        "context_id": "D",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_008"
+        ],
+        "polygon_bboxes_px": [
+          [
+            1177,
+            378,
+            1522,
+            575
+          ]
+        ],
+        "label_bbox_px": [
+          1445,
+          469,
+          1457,
+          485
+        ],
+        "label_confidence": 0.9968
+      },
+      {
+        "context_id": "F",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_009"
+        ],
+        "polygon_bboxes_px": [
+          [
+            412,
+            447,
+            867,
+            600
+          ]
+        ],
+        "label_bbox_px": [
+          621,
+          529,
+          637,
+          547
+        ],
+        "label_confidence": 0.998
+      },
+      {
+        "context_id": "UNLABELLED_REGION_10",
+        "unit_type": "layer_deposit",
+        "polygon_ids": [
+          "poly_010"
+        ],
+        "polygon_bboxes_px": [
+          [
+            1355,
+            603,
+            1522,
+            651
+          ]
+        ],
+        "label_bbox_px": [
+          1355,
+          603,
+          1522,
+          651
+        ],
+        "label_confidence": 0.45
+      }
+    ],
+    "draft_topology": [],
+    "harris_dag": {
+      "node_count": 8,
+      "edge_count": 0,
+      "is_acyclic": true,
+      "cycles": [],
+      "topological_order_early_to_late": [
+        "B",
+        "Feature",
+        "A",
+        "UNLABELLED_REGION_05",
+        "E",
+        "D",
+        "F",
+        "UNLABELLED_REGION_10"
+      ],
+      "graphml_path": "archaeo_pipeline\\outputs\\harris\\06_stratigraphy_east_wall_levels_harris.graphml"
+    },
+    "harris_graphml_path": "archaeo_pipeline\\outputs\\harris\\06_stratigraphy_east_wall_levels_harris.graphml",
+    "contradiction_alert": null,
+    "soil_composition": null
+  },
+  "vector_index": {
+    "indexed_image_id": "06_stratigraphy_east_wall_levels",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "stratigraphic section b feature a e d f"
+  }
+}

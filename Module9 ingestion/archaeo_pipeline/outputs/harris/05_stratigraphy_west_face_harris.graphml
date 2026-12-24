@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="contact_pixels" attr.type="long" />
+  <key id="d1" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d0" for="node" attr.name="unit_type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="Layer1-a">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="Layer1-b">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="Layer2">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="UNLABELLED_REGION_04">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="Layer4">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="fire">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="UNLABELLED_REGION_07">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="fire scoop">
+      <data key="d0">intrusive_cut</data>
+    </node>
+    <node id="UNLABELLED_REGION_09">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="UNLABELLED_REGION_10">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="refuse pit">
+      <data key="d0">intrusive_cut</data>
+    </node>
+    <node id="ash">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="refuse pits">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="UNLABELLED_REGION_14">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="UNLABELLED_REGION_15">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="oven">
+      <data key="d0">intrusive_cut</data>
+    </node>
+    <node id="Layer5-b">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <node id="Layer6">
+      <data key="d0">layer_deposit</data>
+    </node>
+    <edge source="UNLABELLED_REGION_09" target="UNLABELLED_REGION_07">
+      <data key="d1">ABOVE</data>
+      <data key="d2">22</data>
+    </edge>
+    <edge source="UNLABELLED_REGION_10" target="refuse pit">
+      <data key="d1">CUTS</data>
+      <data key="d2">29</data>
+    </edge>
+    <edge source="refuse pits" target="UNLABELLED_REGION_09">
+      <data key="d1">ABOVE</data>
+      <data key="d2">44</data>
+    </edge>
+    <edge source="UNLABELLED_REGION_14" target="refuse pit">
+      <data key="d1">CUTS</data>
+      <data key="d2">15</data>
+    </edge>
+    <edge source="Layer5-b" target="refuse pit">
+      <data key="d1">CUTS</data>
+      <data key="d2">43</data>
+    </edge>
+  </graph>
+</graphml>

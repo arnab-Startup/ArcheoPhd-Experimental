@@ -1,0 +1,291 @@
+{
+  "intake": {
+    "image_id": "07_rockart_animals_hands",
+    "file_name": "07_rockart_animals_hands.jpg",
+    "file_path": "D:\\Prorgram\\Project\\ArcheoPhd\\experimental\\Module9 ingestion\\archaeo_pipeline\\test_images\\07_rockart_animals_hands.jpg",
+    "file_bytes": 100163,
+    "sha256": "ac300cbd30f92cb19895eaa567356761ba56338e5c0d0ad7ed16840e4d9374bc",
+    "is_duplicate": false,
+    "duplicate_of_image_id": null,
+    "width_px": 800,
+    "height_px": 600,
+    "format": "JPEG",
+    "mode": "RGB",
+    "exif": {
+      "has_exif": false,
+      "has_gps": false,
+      "gps_tag_count": 0,
+      "camera_make": null,
+      "camera_model": null,
+      "datetime_original": null
+    }
+  },
+  "sensitivity": {
+    "tier": "public",
+    "restricted": false,
+    "cloud_vlm_allowed": true,
+    "has_exif_gps": false
+  },
+  "category_detection": {
+    "predicted_category": "wall_drawing",
+    "confidence": 0.9415,
+    "routing_decision": "rock_art_processing_pipeline",
+    "needs_human_review": false,
+    "category_probabilities": {
+      "evidence_image": 0.0191,
+      "field_photo": 0.0347,
+      "stratigraphic_section": 0.0047,
+      "wall_drawing": 0.9415
+    },
+    "top_margin": 0.9068,
+    "route_config": {
+      "routing_decision": "rock_art_processing_pipeline",
+      "pass1_tools": [
+        "contrast_enhancement",
+        "decorrelation_stretch",
+        "motif_segmentation"
+      ],
+      "pass2_focus": "closed_vocabulary_motif_classification, physical_mask_overlap",
+      "guardrail_rules": [
+        "no_cultural_period_claims",
+        "no_chronology_from_overlap",
+        "mask_overlap_analysis"
+      ]
+    }
+  },
+  "pass1_summary": {
+    "ocr_engine": "RapidOCR PP-OCRv4 (ONNX, offline)",
+    "ocr_token_count": 0,
+    "full_text": ""
+  },
+  "pass2_execution": {
+    "provider": "offline_deterministic",
+    "model": null,
+    "status": "ok_offline_synthesis"
+  },
+  "guardrail_validation": {
+    "status": "accepted",
+    "all_checks_passed": true,
+    "needs_human_review": false,
+    "checks": {
+      "json_schema_validation": true,
+      "category_consistency_check": true,
+      "bounding_box_validation": true,
+      "claim_and_evidence_validation": true,
+      "forbidden_inference_check": true
+    },
+    "violations": [],
+    "nullified_or_flagged": []
+  },
+  "payload": {
+    "category": "wall_drawing",
+    "enhanced_working_image_path": "archaeo_pipeline\\outputs\\enhanced\\07_rockart_animals_hands_decorr_pca.png",
+    "enhanced_channels": {
+      "pca": "archaeo_pipeline\\outputs\\enhanced\\07_rockart_animals_hands_decorr_pca.png",
+      "yre": "archaeo_pipeline\\outputs\\enhanced\\07_rockart_animals_hands_decorr_yre.png",
+      "ybk": "archaeo_pipeline\\outputs\\enhanced\\07_rockart_animals_hands_decorr_ybk.png"
+    },
+    "total_motifs_detected": 13,
+    "motifs": [
+      {
+        "id": "m1",
+        "category": "unclassified",
+        "bbox_px": [
+          70,
+          183,
+          299,
+          395
+        ],
+        "mask_area_px": 22873,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m2",
+        "category": "unclassified",
+        "bbox_px": [
+          447,
+          368,
+          644,
+          552
+        ],
+        "mask_area_px": 16327,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m3",
+        "category": "unclassified",
+        "bbox_px": [
+          368,
+          4,
+          513,
+          165
+        ],
+        "mask_area_px": 9151,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m4",
+        "category": "unclassified",
+        "bbox_px": [
+          43,
+          4,
+          200,
+          118
+        ],
+        "mask_area_px": 6810,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m5",
+        "category": "unclassified",
+        "bbox_px": [
+          240,
+          4,
+          368,
+          169
+        ],
+        "mask_area_px": 5847,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m6",
+        "category": "unclassified",
+        "bbox_px": [
+          452,
+          123,
+          567,
+          194
+        ],
+        "mask_area_px": 4216,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m7",
+        "category": "unclassified",
+        "bbox_px": [
+          285,
+          162,
+          417,
+          225
+        ],
+        "mask_area_px": 3790,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m8",
+        "category": "unclassified",
+        "bbox_px": [
+          543,
+          90,
+          683,
+          162
+        ],
+        "mask_area_px": 2912,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m9",
+        "category": "unclassified",
+        "bbox_px": [
+          546,
+          288,
+          691,
+          341
+        ],
+        "mask_area_px": 2404,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m10",
+        "category": "unclassified",
+        "bbox_px": [
+          643,
+          473,
+          731,
+          518
+        ],
+        "mask_area_px": 1845,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m11",
+        "category": "unclassified",
+        "bbox_px": [
+          183,
+          118,
+          268,
+          165
+        ],
+        "mask_area_px": 1480,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m12",
+        "category": "unclassified",
+        "bbox_px": [
+          6,
+          481,
+          83,
+          527
+        ],
+        "mask_area_px": 1442,
+        "dominant_color_profile": "terracotta_red"
+      },
+      {
+        "id": "m13",
+        "category": "unclassified",
+        "bbox_px": [
+          717,
+          300,
+          796,
+          334
+        ],
+        "mask_area_px": 1387,
+        "dominant_color_profile": "terracotta_red"
+      }
+    ],
+    "superimpositions": [
+      {
+        "pair": [
+          "m2",
+          "m10"
+        ],
+        "mask_iou": 0.0,
+        "bbox_iou": 0.0011,
+        "pixel_intersection_px": 0,
+        "near_boundary_contact_px": 35,
+        "overlap_method": "segmented_motif_masks",
+        "interface_bbox_px": [
+          643,
+          474,
+          646,
+          491
+        ]
+      },
+      {
+        "pair": [
+          "m3",
+          "m6"
+        ],
+        "mask_iou": 0.0,
+        "bbox_iou": 0.0885,
+        "pixel_intersection_px": 0,
+        "near_boundary_contact_px": 41,
+        "overlap_method": "segmented_motif_masks",
+        "interface_bbox_px": [
+          452,
+          135,
+          456,
+          154
+        ]
+      }
+    ],
+    "chronological_sequence": null
+  },
+  "vector_index": {
+    "indexed_image_id": "07_rockart_animals_hands",
+    "visual_dim": 64,
+    "semantic_dim": 384,
+    "semantic_text_preview": "wall drawing unclassified terracotta_red unclassified terracotta_red unclassified terracotta_red unclassified terracotta_red unclassified terracotta_red unclass"
+  }
+}
